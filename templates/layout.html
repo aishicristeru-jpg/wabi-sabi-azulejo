@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wabi-Sabi Azulejo - {% block title %}{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/styles.css">
+
+    <script src="/static/script.js" defer></script>
+</head>
+<body class="bg-gray-900 flex flex-col min-h-screen">
+
+    <nav class="bg-gray-800 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <div>
+                        <a href="/" class="flex items-center py-4 px-2">
+                            <span class="font-semibold text-white text-lg title-font">Wabi-Sabi Azulejo</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3 ">
+                    {% if session.user_id %}
+                        <a href="/gallery" class="py-2 px-2 font-medium text-gray-300 rounded hover:bg-blue-500 hover:text-white transition duration-300">My Gallery</a>
+                        <a href="/logout" class="py-2 px-2 font-medium text-gray-300 rounded hover:bg-blue-500 hover:text-white transition duration-300">Log Out</a>
+                    {% else %}
+                        <a href="/login" class="py-2 px-2 font-medium text-gray-300 rounded hover:bg-blue-500 hover:text-white transition duration-300">Log In</a>
+                        <a href="/register" class="py-2 px-2 font-medium text-white bg-blue-500 rounded hover:bg-blue-400 transition duration-300">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="p-4 mb-4 text-sm text-{{ 'green' if category == 'success' else 'red' }}-700 bg-{{ 'green' if category == 'success' else 'red' }}-100 rounded-lg dark:bg-gray-800 dark:text-{{ 'green' if category == 'success' else 'red' }}-400" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block main %}{% endblock %}
+    </main>
+
+</body>
+</html>

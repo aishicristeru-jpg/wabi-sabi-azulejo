@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block title %}Creator{% endblock %}
+
+{% block main %}
+
+    <div class="text-center mb-8">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-100 title-font">侘寂・アズレージョ</h1>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-200 title-font">Wabi-Sabi Azulejo</h2>
+        <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Create a Portuguese Azulejo tile with a touch of Japanese Wabi-Sabi. Design your tile, then find beauty in its imperfections.</p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-8 w-full max-w-6xl">
+        <div class="flex-grow flex items-center justify-center">
+            <div class="canvas-container bg-gray-800 rounded-lg overflow-hidden">
+                <canvas id="azulejoCanvas" width="500" height="500"></canvas>
+            </div>
+        </div>
+
+        <div class="lg:w-80 flex-shrink-0">
+            <div class="control-panel">
+                <h3 class="text-lg font-bold text-gray-200 mb-4">1. Choose Active Color</h3>
+                <div id="color-palette" class="grid grid-cols-4 gap-3 mb-6 items-center">
+                    <div id="custom-color-picker-container"></div>
+                </div>
+
+                <h3 class="text-lg font-bold text-gray-200 mb-4">2. Select & Color Patterns</h3>
+                <div id="pattern-selector" class="grid grid-cols-4 gap-3 mb-6">
+                    </div>
+
+                <h3 class="text-lg font-bold text-gray-200 mb-4">3. Create & Enhance</h3>
+                <div class="space-y-3">
+                     <button id="drawButton" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg btn">
+                        Draw Tile
+                    </button>
+                    <button id="surpriseButton" class="w-full bg-purple-600 text-white font-bold py-2 px-4 rounded-lg btn">
+                        Surprise Me!
+                    </button>
+                    <button id="fractureButton" class="w-full bg-red-800 text-white font-bold py-2 px-4 rounded-lg btn" disabled>
+                        Fracture Tile
+                    </button>
+                     <button id="undoButton" class="w-full bg-gray-500 text-white font-bold py-2 px-4 rounded-lg btn" disabled>
+                        Undo Last Action
+                    </button>
+                    <button id="redoButton" class="w-full bg-gray-500 text-white font-bold py-2 px-4 rounded-lg btn" disabled>
+                        Redo Last Action
+                    </button>
+                    <button id="wabiSabiButton" class="w-full bg-amber-500 text-white font-bold py-2 px-4 rounded-lg btn" disabled>
+                        Add Kintsugi
+                    </button>
+                    <button id="clearButton" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg btn">
+                        Clear Canvas
+                    </button>
+
+                    {% if session.user_id %}
+                    <button id="saveButton" class="w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg btn" disabled>
+                        Save Tile
+                    </button>
+                    {% endif %}
+
+                    <a id="downloadLink" class="w-full block text-center bg-green-600 text-white font-bold py-2 px-4 rounded-lg btn" download="wabi_sabi_azulejo.png">
+                        Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
